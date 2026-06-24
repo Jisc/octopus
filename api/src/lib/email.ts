@@ -1,5 +1,4 @@
 import nodemailer from 'nodemailer';
-import SMTPTransport from 'nodemailer/lib/smtp-transport';
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 import * as Helpers from 'lib/helpers';
 import * as I from 'interface';
@@ -12,23 +11,15 @@ const baseURL = process.env.BASE_URL;
 
 const sesClient = new SESv2Client({ region: 'eu-west-1' });
 
-let mailConfig;
-
-switch (process.env.STAGE) {
-    case 'local':
-        mailConfig = {
-            host: process.env.MAIL_SERVER,
-            port: 1025
-        };
-        break;
-    default:
-        mailConfig = {
-            SES: { sesClient, SendEmailCommand }
-        };
-        break;
-}
-
-const transporter = nodemailer.createTransport(mailConfig);
+const transporter =
+    process.env.STAGE === 'local'
+        ? nodemailer.createTransport({
+              ...(process.env.MAIL_SERVER ? { host: process.env.MAIL_SERVER } : {}),
+              port: 1025
+          })
+        : nodemailer.createTransport({
+              SES: { sesClient, SendEmailCommand }
+          });
 
 const styles = {
     body: `
@@ -196,7 +187,7 @@ export const standardHTMLEmailTemplate = (subject: string, html: string, preview
     `;
 };
 
-export const send = async (options: I.EmailSendOptions): Promise<SMTPTransport.SentMessageInfo> => {
+export const send = async (options: I.EmailSendOptions): Promise<nodemailer.SentMessageInfo> => {
     try {
         const emailResponse = await transporter.sendMail({
             from,
@@ -206,17 +197,42 @@ export const send = async (options: I.EmailSendOptions): Promise<SMTPTransport.S
             text: options.text
         });
 
-        if (emailResponse.rejected) {
-            for (const rejectedEmail of emailResponse.rejected) {
-                const address = typeof rejectedEmail === 'string' ? rejectedEmail : rejectedEmail.address;
+        const rejected =
+            'rejected' in emailResponse && Array.isArray(emailResponse.rejected) ? emailResponse.rejected : [];
+
+        if (rejected.length) {
+            for (const rejectedEmail of rejected) {
+                const address =
+                    typeof rejectedEmail === 'string'
+                        ? rejectedEmail
+                        : 'address' in rejectedEmail && typeof rejectedEmail.address === 'string'
+                        ? rejectedEmail.address
+                        : '';
+
+                if (!address) {
+                    continue;
+                }
+
                 const obfuscatedEmail = Helpers.obfuscateEmail(address);
                 console.error(`[EMAIL] [ERROR] Email to ${obfuscatedEmail} was rejected.`);
             }
         }
 
-        if (emailResponse.pending) {
-            for (const pendingEmail of emailResponse.pending) {
-                const address = typeof pendingEmail === 'string' ? pendingEmail : pendingEmail.address;
+        const pending = 'pending' in emailResponse && Array.isArray(emailResponse.pending) ? emailResponse.pending : [];
+
+        if (pending.length) {
+            for (const pendingEmail of pending) {
+                const address =
+                    typeof pendingEmail === 'string'
+                        ? pendingEmail
+                        : 'address' in pendingEmail && typeof pendingEmail.address === 'string'
+                        ? pendingEmail.address
+                        : '';
+
+                if (!address) {
+                    continue;
+                }
+
                 const obfuscatedEmail = Helpers.obfuscateEmail(address);
                 console.warn(`[EMAIL] [WARN] Email to ${obfuscatedEmail} is pending.`);
             }
@@ -309,7 +325,7 @@ export const newRedFlagAuthorNotification = async (options: {
     type: string;
     submitter: string;
     flagReason: string;
-}): Promise<SMTPTransport.SentMessageInfo> => {
+}): Promise<nodemailer.SentMessageInfo> => {
     const html = `
     <p>A potential concern has been flagged with your publication, <strong><i>${options.publicationName}</i></strong>. This will be displayed on the platform until resolved. You can respond to the red flag via the publication page.</p>
     <br>
@@ -347,7 +363,7 @@ export const newRedFlagCreatorNotification = async (options: {
     publicationName: string | null;
     publicationId: string;
     flagId: string;
-}): Promise<SMTPTransport.SentMessageInfo> => {
+}): Promise<nodemailer.SentMessageInfo> => {
     const html = `
     <p>Thank you for flagging a potential concern with <strong><i>${options.publicationName}</i></strong>. The submitting author has been notified, and has the option to respond to your message.</p>
     <br>
@@ -377,7 +393,7 @@ export const updateRedFlagNotification = async (options: {
     flagId: string;
     type: string;
     submitter: string;
-}): Promise<SMTPTransport.SentMessageInfo> => {
+}): Promise<nodemailer.SentMessageInfo> => {
     const html = `
     <p>A new comment has been received against the following red flag.</p>
     <br>
@@ -412,7 +428,7 @@ export const resolveRedFlagAuthorNotification = async (options: {
     publicationId: string;
     flagId: string;
     type: string;
-}): Promise<SMTPTransport.SentMessageInfo> => {
+}): Promise<nodemailer.SentMessageInfo> => {
     const html = `
     <p>A red flag for <strong>${options.type}</strong> has been resolved for <strong><i>${options.publicationName}</i></strong>. The red flag 
     warning banner is no longer prominently displayed on the publication page.</p>
@@ -442,7 +458,7 @@ export const resolveRedFlagCreatorNotification = async (options: {
     publicationName: string;
     publicationId: string;
     flagId: string;
-}): Promise<SMTPTransport.SentMessageInfo> => {
+}): Promise<nodemailer.SentMessageInfo> => {
     const html = `
     <p>Thank you for resolving the red flag you created for <strong><i>${options.publicationName}</i></strong>. The submitting 
     author has been notified, and the warning banner is no longer prominently displayed on the publication page.</p>
