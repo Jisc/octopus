@@ -48,10 +48,33 @@ async function processVideos(htmlTemplate: string): Promise<string> {
         if (videoOEmbedCache.has(src)) {
             oEmbedData = videoOEmbedCache.get(src) as I.VimeoOEmbed;
         } else {
+            // Vimeo's oEmbed API requires the standard video page URL (https://vimeo.com/VIDEO_ID),
+            // not the player embed URL (https://player.vimeo.com/video/VIDEO_ID).
+            // Unlisted videos also carry a privacy hash in the `h` query param which must be
+            // appended to the standard URL (https://vimeo.com/VIDEO_ID/HASH) for oEmbed to work.
+            const playerUrlMatch = src.match(/player\.vimeo\.com\/video\/(\d+)/);
+            let oEmbedVideoUrl = src;
+
+            if (playerUrlMatch) {
+                const videoId = playerUrlMatch[1];
+                const privacyHash = new URL(videoSrc).searchParams.get('h');
+                oEmbedVideoUrl = privacyHash
+                    ? `https://vimeo.com/${videoId}/${privacyHash}`
+                    : `https://vimeo.com/${videoId}`;
+            }
+
             const embedURL = new URL('/api/oembed.json', 'https://vimeo.com');
-            embedURL.searchParams.append('url', src);
+            embedURL.searchParams.append('url', oEmbedVideoUrl);
 
             const embedResponse = await fetch(embedURL);
+
+            if (!embedResponse.ok) {
+                console.error(
+                    `Failed to fetch Vimeo oEmbed data for ${src}: ${embedResponse.status} ${embedResponse.statusText}`
+                );
+                continue;
+            }
+
             oEmbedData = (await embedResponse.json()) as I.VimeoOEmbed;
             videoOEmbedCache.set(src, oEmbedData);
         }
