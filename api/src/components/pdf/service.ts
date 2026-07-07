@@ -740,9 +740,15 @@ export const generatePublicationVersionPDF = async (
 
         console.log('HTML template processed');
 
+        const hasImages = htmlTemplate.includes('<img');
         await page.setContent(htmlTemplate, {
-            waitUntil: htmlTemplate.includes('<img') ? ['load', 'networkidle0'] : undefined
+            waitUntil: hasImages ? ['load', 'domcontentloaded'] : undefined
         });
+
+        if (hasImages) {
+            await page.waitForNetworkIdle();
+        }
+
         console.log('Page content set');
 
         const pdf = await page.pdf({
