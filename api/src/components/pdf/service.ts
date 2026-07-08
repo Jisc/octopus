@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import chromium from '@sparticuz/chromium';
 import fs from 'fs';
-import { Browser, launch } from 'puppeteer-core';
+import type { Browser } from 'puppeteer-core';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 
 import * as Helpers from 'lib/helpers';
@@ -11,6 +11,17 @@ import * as referenceService from 'reference/service';
 import * as s3 from 'lib/s3';
 
 import { licences } from 'lib/enum';
+
+type PDFCoAuthor = {
+    linkedUser: string | null;
+    confirmedCoAuthor: boolean;
+    affiliations: unknown[];
+    user?: {
+        firstName: string;
+        lastName: string | null;
+        role: I.Role;
+    } | null;
+};
 
 const formatPDFDate = (date: Date): string => {
     const day = date.getDate();
@@ -125,7 +136,8 @@ const createPublicationHTMLTemplate = (
     // For setting lang attribute on HTML
     const languageIfNotEnglish = language !== 'en' ? language : undefined;
 
-    const authors = coAuthors.filter((author) => Boolean(author.confirmedCoAuthor && author.linkedUser));
+    const typedCoAuthors = coAuthors as PDFCoAuthor[];
+    const authors = typedCoAuthors.filter((author) => Boolean(author.confirmedCoAuthor && author.linkedUser));
 
     // Get array of all affiliations from all authors
     const allAffiliations = authors
@@ -404,7 +416,7 @@ const createPublicationHTMLTemplate = (
                 </p>
                 <p class="metadata">
                     <strong>DOI:</strong> 
-                    <a href="${doiLinkBase(isPearl) + publicationVersion.publication.doi}">
+                    <a href="${doiLinkBase(isPearl)}${String(publicationVersion.publication.doi)}">
                         ${publicationVersion.publication.doi}
                     </a>
                 </p>
@@ -584,7 +596,9 @@ const createPublicationHeaderTemplate = (
     publicationVersion: I.PublicationVersion,
     pearl: { id: string; creators: { name: string }[] } | null
 ): string => {
-    const authors = publicationVersion.coAuthors.filter((author) => author.confirmedCoAuthor && author.linkedUser);
+    const authors = (publicationVersion.coAuthors as PDFCoAuthor[]).filter(
+        (author) => author.confirmedCoAuthor && author.linkedUser
+    );
     const base64InterRegular = fs.readFileSync('assets/fonts/Inter-Regular.ttf', { encoding: 'base64' });
 
     const authorName = pearl
@@ -688,7 +702,7 @@ const createPublicationFooterTemplate = (publicationVersion: I.PublicationVersio
     </style>
     <div class="footer">            
         <div>
-            <span>DOI: <a href="${doiLinkBase(isPearl) + publicationVersion.publication.doi}">${
+            <span>DOI: <a href="${doiLinkBase(isPearl)}${String(publicationVersion.publication.doi)}">${
         publicationVersion.publication.doi
     }</a></span>
         </div>
@@ -723,6 +737,7 @@ export const generatePublicationVersionPDF = async (
 
     try {
         chromium.setGraphicsMode = false;
+        const { launch } = await import('puppeteer-core');
 
         browser = await launch({
             args: [...chromium.args, '--font-render-hinting=none'],

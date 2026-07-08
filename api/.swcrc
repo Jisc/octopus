@@ -126,7 +126,8 @@
         "strict": true,
         "strictMode": false,
         "noInterop": false,
-        "lazy": false
+        "lazy": false,
+        "ignoreDynamic": true
     },
     "minify": false,
     "exclude": [
