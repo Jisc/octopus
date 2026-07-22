@@ -32,16 +32,18 @@ const formatDateForAPI = (rawDate: string, type: 'to' | 'from'): string | null =
 };
 
 const constructQueryParams = (params: {
-    [key in
-        | 'query'
-        | 'publicationTypes'
-        | 'limit'
-        | 'offset'
-        | 'dateFrom'
-        | 'dateTo'
-        | 'authorTypes'
-        | 'affiliation'
-        | 'generativeAI']: string | null;
+    [
+        key in
+            | 'query'
+            | 'publicationTypes'
+            | 'limit'
+            | 'offset'
+            | 'dateFrom'
+            | 'dateTo'
+            | 'authorTypes'
+            | 'affiliation'
+            | 'generativeAI'
+    ]: string | null;
 }): string => {
     const { query, publicationTypes, limit, offset, dateFrom, dateTo, authorTypes, affiliation, generativeAI } = params;
     const paramString: string[] = [];

@@ -483,13 +483,7 @@ export interface OrcidOrganization {
 export interface MappedOrcidAffiliation {
     id: number;
     affiliationType:
-        | 'membership'
-        | 'service'
-        | 'invited-position'
-        | 'distinction'
-        | 'employment'
-        | 'education'
-        | 'qualification';
+        'membership' | 'service' | 'invited-position' | 'distinction' | 'employment' | 'education' | 'qualification';
     title: string | null;
     departmentName: string | null;
     startDate: OrcidAffiliationDate | null;
