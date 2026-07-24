@@ -111,11 +111,11 @@ const UserTerms: NextPage = (): React.ReactElement => (
                                 <li className="mb-6">
                                     <span className="font-bold">To contact us</span>{' '}Please email:
                                     <Components.Link
-                                        href="mailto:help@jisc.ac.uk"
+                                        href="mailto:hello@octopus.ac"
                                         openNew={true}
                                         className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                     >
-                                        help@jisc.ac.uk
+                                        hello@octopus.ac
                                     </Components.Link>
                                     <br />
                                     <br />
@@ -205,11 +205,11 @@ const UserTerms: NextPage = (): React.ReactElement => (
                                 otherwise notified. Should you wish to terminate access to the Service the Lead User
                                 must notify us at{' '}
                                 <Components.Link
-                                    href="mailto:help@jisc.ac.uk"
+                                    href="mailto:hello@octopus.ac"
                                     openNew={true}
                                     className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                 >
-                                    help@jisc.ac.uk.
+                                    hello@octopus.ac.
                                 </Components.Link>
                                 <br />
                                 <br />
@@ -225,11 +225,11 @@ const UserTerms: NextPage = (): React.ReactElement => (
                                 third party we will remove this as soon as possible after it is made aware of such
                                 infringement. If you think this is the case then please get in touch at{' '}
                                 <Components.Link
-                                    href="mailto:help@jisc.ac.uk"
+                                    href="mailto:hello@octopus.ac"
                                     openNew={true}
                                     className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                 >
-                                    help@jisc.ac.uk.
+                                    hello@octopus.ac.
                                 </Components.Link>
                                 <br />
                                 <br />
@@ -416,11 +416,11 @@ const UserTerms: NextPage = (): React.ReactElement => (
                                 If you have an issue or concern with any of the content on the Service website then
                                 please get in touch at{' '}
                                 <Components.Link
-                                    href="mailto:help@jisc.ac.uk."
+                                    href="mailto:hello@octopus.ac."
                                     openNew={true}
                                     className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                 >
-                                    help@jisc.ac.uk.
+                                    hello@octopus.ac.
                                 </Components.Link>
                                 <br />
                                 <br />

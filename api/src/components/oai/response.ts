@@ -156,7 +156,7 @@ export const identifyResponse = (
     response.ele('repositoryName').txt('Octopus').up();
     response.ele('baseURL').txt(BASE_URL).up();
     response.ele('protocolVersion').txt('2.0').up();
-    response.ele('adminEmail').txt('help@jisc.ac.uk').up();
+    response.ele('adminEmail').txt('hello@octopus.ac').up();
 
     if (publicationVersion) {
         const { createdAt, publishedDate } = publicationVersion;

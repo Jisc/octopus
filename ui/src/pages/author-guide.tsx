@@ -69,7 +69,7 @@ const authorGuideSections: AuthorGuideSection[] = [
                 </ul>
                 <p className="mb-2">
                     If you require further guidance, or would like to suggest any additional author materials, please
-                    contact the team at help@jisc.ac.uk.
+                    contact the team at hello@octopus.ac.
                 </p>
                 <p>
                     <b>

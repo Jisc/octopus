@@ -46,14 +46,14 @@ const Footer: React.FC<Props> = (props: Props): React.ReactElement => (
                     >
                         <Assets.Twitter width={25} height={25} className="fill-white-50" />
                     </Components.Link>
-                    <Components.Link href="mailto:help@jisc.ac.uk" openNew={true} ariaLabel="Email" className="h-fit">
+                    <Components.Link href="mailto:hello@octopus.ac" openNew={true} ariaLabel="Email" className="h-fit">
                         <SolidIcons.EnvelopeIcon width={26} height={26} className="fill-white-50" />
                     </Components.Link>
                 </div>
                 {/* contact us section */}
                 <div className="col-span-1 mb-6 md:col-span-4">
                     <h3 className={linkInnerClasses}>
-                        Contact us: <Components.Link href="mailto:help@jisc.ac.uk">help@jisc.ac.uk</Components.Link>
+                        Contact us: <Components.Link href="mailto:hello@octopus.ac">hello@octopus.ac</Components.Link>
                     </h3>
                 </div>
                 {

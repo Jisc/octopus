@@ -356,8 +356,8 @@ const Verify: Types.NextPage<Props> = (props): React.ReactElement => {
                                             padding="py-0"
                                             className="p-0"
                                             textSize="xs"
-                                            title="help@jisc.ac.uk"
-                                            href="mailto:help@jisc.ac.uk?subject=Missing Octopus Verification Code"
+                                            title="hello@octopus.ac"
+                                            href="mailto:hello@octopus.ac?subject=Missing Octopus Verification Code"
                                         />{' '}
                                         with the subject line “Missing Octopus verification code” for further
                                         assistance.

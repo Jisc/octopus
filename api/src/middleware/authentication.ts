@@ -54,7 +54,7 @@ const authentication = (optional = false, requiresName = true, endpointSpecificK
         } catch (err) {
             console.log(err);
 
-            return response.json(401, { message: 'Unknown authentication error, please contact help@jisc.ac.uk.' });
+            return response.json(401, { message: 'Unknown authentication error, please contact hello@octopus.ac.' });
         }
     };
 

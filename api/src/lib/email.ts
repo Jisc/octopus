@@ -168,7 +168,7 @@ export const standardHTMLEmailTemplate = (subject: string, html: string, preview
                         </div>
                         <div style="${styles.footerLinks}">
                             <p>
-                                <a href="mailto:help@jisc.ac.uk" target="_blank" rel="noreferrer noopener">help@jisc.ac.uk</a>
+                                <a href="mailto:hello@octopus.ac" target="_blank" rel="noreferrer noopener">hello@octopus.ac</a>
                             </p>
                             <p>0300 300 2212</p>
                             <p>
@@ -299,7 +299,7 @@ export const verificationCode = async (options: { to: string; code: string; user
     <br/>
     <p>This email address will be used to deliver the Octopus service, as described in our <a href="${baseURL}/privacy">privacy policy</a>. You can update your 
     email at any time via your account page on the Octopus platform. If you no longer wish to have an account on Octopus, notify 
-    us at <a href='mailto:help@jisc.ac.uk'>help@jisc.ac.uk</a>.</p>
+    us at <a href='mailto:hello@octopus.ac'>hello@octopus.ac</a>.</p>
     <br/>
     <p>Your account was created using your <a href="https://orcid.org/">ORCID identifier</a>. By creating an account, you have given
     permission for us to use your ORCID credentials to log you into the Octopus platform, and to display information from your ORCID 
@@ -341,7 +341,7 @@ export const newRedFlagAuthorNotification = async (options: {
     <br>
     <p>The red flag feature is designed to encourage an open dialogue between the author(s) and their peers. Both parties can add comments, and view responses, via the publication page. Note that all comments are public. The submitter can also resolve a red flag following discussion.</p>
     <br>
-    <p>We hope that the majority of red flags can be resolved, in some cases with a new version of the publication released. If you are unable to reach a resolution with the creator of the red flag, please escalate to the Octopus team via <a href='mailto:help@jisc.ac.uk'>help@jisc.ac.uk</a>.</p>
+    <p>We hope that the majority of red flags can be resolved, in some cases with a new version of the publication released. If you are unable to reach a resolution with the creator of the red flag, please escalate to the Octopus team via <a href='mailto:hello@octopus.ac'>hello@octopus.ac</a>.</p>
     `;
 
     const text = `Your publication '${options.publicationName}' has been red flagged by ${options.submitter}. Flag type: ${options.type}. Flag message: ${options.flagReason}.`;
@@ -373,7 +373,7 @@ export const newRedFlagCreatorNotification = async (options: {
     comments are public.</p>
     <br>
     <p>If you are happy to resolve a red flag following discussion with the author, you can do so on the publication page. We hope that the majority of red flags can be resolved, in some cases with a 
-    new version of the publication released. If you are unable to reach a resolution with the author, please escalate to the Octopus team via <a href='mailto:help@jisc.ac.uk'>help@jisc.ac.uk</a>.</p>
+    new version of the publication released. If you are unable to reach a resolution with the author, please escalate to the Octopus team via <a href='mailto:hello@octopus.ac'>hello@octopus.ac</a>.</p>
     `;
 
     const text = `You have successfully red flagged this publication. You can view it here: ${baseURL}/publications/${options.publicationId}/flag/${options.flagId}`;
@@ -409,7 +409,7 @@ export const updateRedFlagNotification = async (options: {
     via the publication page. Note that all comments are public.</p>
     <br>
     <p>We hope that the majority of red flags can be resolved, in some cases with a new version of the publication released. If you are unable to reach a 
-    resolution, please escalate to the Octopus team via <a href='mailto:help@jisc.ac.uk'>help@jisc.ac.uk</a>.</p>
+    resolution, please escalate to the Octopus team via <a href='mailto:hello@octopus.ac'>hello@octopus.ac</a>.</p>
     `;
 
     const text = `A new comment has been added against the red flag submitted by ${options.submitter}. Flag type: ${options.type}. You can view it here: ${baseURL}/publications/${options.publicationId}/flag/${options.flagId}`;
@@ -941,7 +941,7 @@ export const newAriChildPublication = async (options: {
             </a>
         </p>
         <br/>
-        <p>Octopus is a UKRI funded publishing platform that allows researchers to publish their work in smaller steps, with a focus on quality and improving the research culture. To learn more, please visit <a href="https://www.octopus.ac">Octopus.ac</a> or get in touch via <a href="mailto:help@jisc.ac.uk">help@jisc.ac.uk</a>.</p>
+        <p>Octopus is a UKRI funded publishing platform that allows researchers to publish their work in smaller steps, with a focus on quality and improving the research culture. To learn more, please visit <a href="https://www.octopus.ac">Octopus.ac</a> or get in touch via <a href="mailto:hello@octopus.ac">hello@octopus.ac</a>.</p>
     `;
     const text = `${childPublication.author.fullName} has published a ${formattedType} on ${
         ariPublication.name
@@ -951,7 +951,7 @@ export const newAriChildPublication = async (options: {
         ariPublication.author.name
     } on Octopus.ac. During publication, they expressed that they would be happy to discuss their work with you further. If you would like to get in touch with them, please do so via ${
         childPublication.author.email
-    }. Octopus is a UKRI funded publishing platform that allows researchers to publish their work in smaller steps, with a focus on quality and improving the research culture. To learn more, please visit https://www.octopus.ac or get in touch via help@jisc.ac.uk.`;
+    }. Octopus is a UKRI funded publishing platform that allows researchers to publish their work in smaller steps, with a focus on quality and improving the research culture. To learn more, please visit https://www.octopus.ac or get in touch via hello@octopus.ac.`;
 
     await send({
         html: standardHTMLEmailTemplate(

@@ -72,9 +72,9 @@ const Accessibility: Types.NextPage = (): React.ReactElement => {
                     <Components.Link
                         className="mb-4 w-fit rounded underline decoration-teal-500 underline-offset-2 outline-0 focus:ring-2 focus:ring-yellow-400"
                         openNew
-                        href="mailto:help@jisc.ac.uk"
+                        href="mailto:hello@octopus.ac"
                     >
-                        help@jisc.ac.uk.
+                        hello@octopus.ac.
                     </Components.Link>
                 </p>
                 <p>
@@ -83,9 +83,9 @@ const Accessibility: Types.NextPage = (): React.ReactElement => {
                     <Components.Link
                         className="mb-4 w-fit rounded underline decoration-teal-500 underline-offset-2 outline-0 focus:ring-2 focus:ring-yellow-400"
                         openNew
-                        href="mailto:help@jisc.ac.uk"
+                        href="mailto:hello@octopus.ac"
                     >
-                        help@jisc.ac.uk.
+                        hello@octopus.ac.
                     </Components.Link>
                 </p>
                 <p>We&apos;ll consider your request and get back to you in 7 days.</p>

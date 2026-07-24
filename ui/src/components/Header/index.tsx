@@ -35,11 +35,11 @@ const Header: React.FC<Props> = (props): React.ReactElement => {
                     </Components.Link>{' '}
                     or contacting{' '}
                     <Components.Link
-                        href="mailto:help@jisc.ac.uk"
+                        href="mailto:hello@octopus.ac"
                         openNew
                         className="w-fit underline  underline-offset-4"
                     >
-                        help@jisc.ac.uk
+                        hello@octopus.ac
                     </Components.Link>
                 </span>
             </Components.Banner>

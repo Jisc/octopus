@@ -38,9 +38,9 @@ const Privacy: Types.NextPage = (): React.ReactElement => {
                     <Components.Link
                         openNew
                         className="rounded underline decoration-teal-500 underline-offset-2 outline-0 focus:ring-2 focus:ring-yellow-400"
-                        href="mailto:help@jisc.ac.uk"
+                        href="mailto:hello@octopus.ac"
                     >
-                        <span>help@jisc.ac.uk </span>
+                        <span>hello@octopus.ac </span>
                     </Components.Link>
                     and we will remove your individual account and personal information. However, please note that
                     unless otherwise agreed we would not as standard delete any publications affiliated with this

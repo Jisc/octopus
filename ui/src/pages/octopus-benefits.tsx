@@ -67,7 +67,7 @@ const AccordionCTA: React.FC<AccordionCTAProps> = (props): React.ReactElement =>
 const ContactCTA: React.FC<{ text: string; ariaLabel?: string }> = (props): React.ReactElement => {
     return (
         <Components.Link
-            href="mailto:help@jisc.ac.uk"
+            href="mailto:hello@octopus.ac"
             ariaLabel={props.ariaLabel || props.text}
             className="mt-4 shadow-lg inline-flex items-center rounded-md bg-teal-600 px-8 py-3 text-white-50 font-semibold hover:bg-teal-600 transition-colors duration-300"
         >
@@ -366,11 +366,11 @@ const Benefits: NextPage = (): React.ReactElement => {
                                     <p>
                                         If you don’t use Publication Router, then contact us via{' '}
                                         <Components.Link
-                                            href="mailto:help@jisc.ac.uk"
+                                            href="mailto:hello@octopus.ac"
                                             className="underline"
-                                            aria-label="Contact help@jisc.ac.uk"
+                                            aria-label="Contact hello@octopus.ac"
                                         >
-                                            help@jisc.ac.uk
+                                            hello@octopus.ac
                                         </Components.Link>{' '}
                                         to see if we can integrate Octopus with your institutional systems.
                                     </p>
@@ -518,11 +518,11 @@ const Benefits: NextPage = (): React.ReactElement => {
                                         If you are a funder and would like to pilot this way of working, please email{' '}
                                         <Components.Link
                                             openNew
-                                            href="mailto:help@jisc.ac.uk"
-                                            aria-label="Contact help@jisc.ac.uk"
+                                            href="mailto:hello@octopus.ac"
+                                            aria-label="Contact hello@octopus.ac"
                                             className="underline"
                                         >
-                                            help@jisc.ac.uk
+                                            hello@octopus.ac
                                         </Components.Link>{' '}
                                         and we will work to integrate Octopus with your application system.
                                     </p>

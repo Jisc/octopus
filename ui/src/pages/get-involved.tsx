@@ -95,11 +95,11 @@ const GetInvolved: NextPage = (): React.ReactElement => (
                                     If you have any questions, or would like to propose or prioritise a feature, contact
                                     us at{' '}
                                     <Components.Link
-                                        href="mailto:help@jisc.ac.uk"
+                                        href="mailto:hello@octopus.ac"
                                         openNew={true}
                                         className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                     >
-                                        help@jisc.ac.uk
+                                        hello@octopus.ac
                                     </Components.Link>
                                     .
                                 </>
@@ -122,11 +122,11 @@ const GetInvolved: NextPage = (): React.ReactElement => (
                                 <>
                                     To get involved, get in touch with{' '}
                                     <Components.Link
-                                        href="mailto:help@jisc.ac.uk"
+                                        href="mailto:hello@octopus.ac"
                                         openNew={true}
                                         className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                     >
-                                        help@jisc.ac.uk
+                                        hello@octopus.ac
                                     </Components.Link>
                                     .
                                 </>
@@ -144,11 +144,11 @@ const GetInvolved: NextPage = (): React.ReactElement => (
                                     If you think your organisation would like to participate in Octopus&apos;
                                     development in this way, contact us at{' '}
                                     <Components.Link
-                                        href="mailto:help@jisc.ac.uk"
+                                        href="mailto:hello@octopus.ac"
                                         openNew={true}
                                         className="rounded text-teal-600 outline-0 transition-colors duration-500 focus:ring-2 focus:ring-yellow-400 dark:text-teal-300"
                                     >
-                                        help@jisc.ac.uk
+                                        hello@octopus.ac
                                     </Components.Link>
                                     .
                                 </>

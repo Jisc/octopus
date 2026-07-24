@@ -32,11 +32,11 @@ const KeyInformation: React.FC = (): React.ReactElement => {
                 <span className="mb-2 block text-sm leading-snug text-grey-700 transition-colors duration-500 dark:text-white-100">
                     Your publication will use a CC BY 4.0 licence by default. Contact the Octopus team at{' '}
                     <Components.Link
-                        href="mailto:help@jisc.ac.uk"
+                        href="mailto:hello@octopus.ac"
                         openNew={true}
                         className="text-teal-600 underline transition-colors duration-500 dark:text-teal-400"
                     >
-                        help@jisc.ac.uk
+                        hello@octopus.ac
                     </Components.Link>{' '}
                     if you would like to discuss using a different licence type.
                 </span>
