@@ -10,7 +10,7 @@
         "url": "https://github.com/Jisc/octopus/tree/main/ui"
     },
     "engines": {
-        "node": "20.x"
+        "node": "22.x"
     },
     "scripts": {
         "dev": "concurrently npm:dev:*",

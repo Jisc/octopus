@@ -11,7 +11,7 @@ permissions:
   contents: read # This is required for actions/checkout
 
 env:
-  NODE_VERSION: "20.18.0"
+  NODE_VERSION: "22.x"
 
 jobs:
   migrate_db:
