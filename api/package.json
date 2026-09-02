@@ -53,7 +53,7 @@
         "@paralleldrive/cuid2": "^2.2.2",
         "@prisma/client": "^5.11.0",
         "@sparticuz/chromium": "^132.0.0",
-        "ajv": "^8.18.0",
+        "ajv": "^8.20.0",
         "ajv-formats": "^2.1.1",
         "axios": "^1.15.2",
         "cheerio": "^1.0.0-rc.12",
@@ -101,7 +101,7 @@
         "lint-staged": "^13.3.0",
         "prettier": "^2.8.8",
         "prisma": "^5.11.0",
-        "puppeteer": "^24.2.0",
+        "puppeteer": "^25.9.0",
         "serverless": "^4.39.0",
         "serverless-offline": "^14.3.4",
         "serverless-plugin-split-stacks": "^1.14.0",
@@ -116,6 +116,7 @@
         "@swc/core-linux-x64-musl": "^1.13.20"
     },
     "overrides": {
+        "fast-uri": "^3.1.6",
         "file-type": "^21.3.2",
         "micromatch": "^4.0.8",
         "qs": "^6.15.2",

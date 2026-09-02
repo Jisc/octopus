@@ -739,9 +739,12 @@ export const generatePublicationVersionPDF = async (
         chromium.setGraphicsMode = false;
         const { launch } = await import('puppeteer-core');
 
+        const executablePath = isLocal
+            ? await (await import('puppeteer')).executablePath()
+            : await chromium.executablePath();
         browser = await launch({
             args: [...chromium.args, '--font-render-hinting=none'],
-            executablePath: isLocal ? (await import('puppeteer')).executablePath() : await chromium.executablePath(),
+            executablePath,
             headless: !!chromium.headless
         });
 
