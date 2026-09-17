@@ -1,5 +1,5 @@
 import * as cheerio from 'cheerio';
-import nodemailer from 'nodemailer';
+import type { SentMessageInfo } from 'nodemailer';
 
 import * as email from 'lib/email';
 import * as flagService from 'flag/service';
@@ -126,7 +126,7 @@ export const createFlag = async (
         );
 
         // send email to the author aka the creator of the flagged publication
-        const emailPromises: Promise<nodemailer.SentMessageInfo>[] = [];
+        const emailPromises: Promise<SentMessageInfo>[] = [];
 
         if (latestPublishedVersion.user?.email) {
             emailPromises.push(
@@ -246,7 +246,7 @@ export const createFlagComment = async (
         const flagCreator = await userService.get(flag.createdBy, true);
 
         // send email to the author aka the creator of the flagged publication and to the creator of the flag
-        const emailPromises: Promise<nodemailer.SentMessageInfo>[] = [];
+        const emailPromises: Promise<SentMessageInfo>[] = [];
 
         if (latestPublishedVersion.user?.email) {
             emailPromises.push(
@@ -331,7 +331,7 @@ export const resolveFlag = async (
         }
 
         // send email to the author aka the creator of the flagged publication
-        const emailPromises: Promise<nodemailer.SentMessageInfo>[] = [];
+        const emailPromises: Promise<SentMessageInfo>[] = [];
 
         if (latestPublishedVersion.user?.email) {
             emailPromises.push(

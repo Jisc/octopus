@@ -1,4 +1,3 @@
-import nodemailer from 'nodemailer';
 import { convert } from 'html-to-text';
 import { createId } from '@paralleldrive/cuid2';
 import { Prisma } from '@prisma/client';
@@ -1071,7 +1070,10 @@ export const postPublishHook = async (publicationVersion: I.PublicationVersion, 
                         console.log(`Indexing complete.`);
                         resolve(result);
                     })
-                    .catch((error) => console.log(error));
+                    .catch((error) => {
+                        console.log(error);
+                        resolve(undefined);
+                    });
             })
         );
 
@@ -1136,7 +1138,7 @@ const notifyLinkedAriOwners = async (publicationVersion: I.PrivatePublicationVer
         }
     });
 
-    const emailPromises: Promise<nodemailer.SentMessageInfo>[] = [];
+    const emailPromises: Promise<void>[] = [];
 
     for (const ari of newlyLinkedARIs) {
         if (ari.user.email && publicationVersion.user.email) {
