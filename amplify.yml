@@ -5,7 +5,6 @@ applications:
         preBuild:
           commands:
             - nvm use 20
-            - npm run customInstall --tiptap_token=${TIPTAP_REGISTRY_ACCESS_TOKEN}
             - npm ci
         build:
           commands:

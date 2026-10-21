@@ -64,21 +64,21 @@
     }
 
     /* Mathematics extension styles */
-    .tiptap-editor .Tiptap-mathematics-editor {
-        /* .Tiptap-mathematics-editor { */
-        @apply bg-grey-800 text-white-50 px-1 py-2 rounded-md;
+    .tiptap-editor .tiptap-mathematics-render {
+        @apply p-1 rounded-md;
     }
 
-    .tiptap-editor .Tiptap-mathematics-render {
-        @apply py-1 rounded-md;
-    }
-
-    .tiptap-editor .Tiptap-mathematics-render--editable {
+    .tiptap-editor .tiptap-mathematics-render--editable {
         @apply cursor-pointer transition-colors duration-200;
     }
 
-    .tiptap-editor .Tiptap-mathematics-render--editable:hover {
+    .tiptap-editor .tiptap-mathematics-render--editable:hover {
         @apply bg-grey-100;
+    }
+
+    /* formula selected with the keyboard or after insert */
+    .tiptap-editor .ProseMirror-selectednode.tiptap-mathematics-render {
+        @apply bg-grey-100 ring-2 ring-yellow-500;
     }
 }
 

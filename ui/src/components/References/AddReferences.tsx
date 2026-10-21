@@ -6,7 +6,6 @@ import * as tiptap from '@tiptap/react';
 import * as Config from '@/config';
 
 import StarterKit from '@tiptap/starter-kit';
-import Underline from '@tiptap/extension-underline';
 import MenuBar from './MenuBar';
 
 type AddReferencesProps = {
@@ -17,7 +16,7 @@ const AddReferences: React.FC<AddReferencesProps> = ({ addReferences }) => {
     const [loading, setLoading] = useState(true);
     const textEditor = tiptap.useEditor({
         immediatelyRender: false,
-        extensions: [StarterKit, Underline],
+        extensions: [StarterKit],
         onSelectionUpdate: () => setLoading(true),
         editorProps: {
             attributes: {
@@ -47,7 +46,7 @@ const AddReferences: React.FC<AddReferencesProps> = ({ addReferences }) => {
                     }
 
                     addReferences(textEditor.getHTML());
-                    textEditor?.commands.clearContent(true);
+                    textEditor?.commands.clearContent();
                 }}
                 title={'Add references'}
                 endIcon={

@@ -9,21 +9,24 @@ import * as Components from '@/components';
 import * as Config from '@/config';
 import * as Interfaces from '@/interfaces';
 import * as Stores from '@/stores';
+import * as Helpers from '@/helpers';
 
 import Mammoth from 'mammoth';
-import TextEditorImage from './extensions/image/NodeView';
 import Link from '@tiptap/extension-link';
-import Mathematics from '@tiptap-pro/extension-mathematics';
-import Table from '@tiptap/extension-table';
+import { Table } from '@tiptap/extension-table';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
 import TableRow from '@tiptap/extension-table-row';
 import TextAlign from '@tiptap/extension-text-align';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
+import { migrateMathStrings } from '@tiptap/extension-mathematics';
 import Vimeo from './extensions/vimeo-video';
+import TextEditorImage from './extensions/image/NodeView';
 import VideoModal from './extensions/vimeo-video/VideoModal';
+import LegacyInlineMath from './extensions/mathematics/LegacyInlineMath';
 import Image from 'next/image';
+import katex from 'katex';
 
 type LetterIconType = {
     letter: string;
@@ -42,6 +45,8 @@ interface MenuBarProps {
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
     importModalVisible: boolean;
     setImportModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+    formula: FormulaState;
+    setFormula: React.Dispatch<React.SetStateAction<FormulaState>>;
 }
 
 const MenuBar: React.FC<MenuBarProps> = (props) => {
@@ -125,6 +130,30 @@ const MenuBar: React.FC<MenuBarProps> = (props) => {
         }
         closeLinkModal();
     }, [props.editor, linkUrl, closeLinkModal]);
+
+    const closeFormulaModal = React.useCallback(() => {
+        props.setFormula({ open: false, pos: null, latex: '' });
+    }, [props]);
+
+    const saveFormula = React.useCallback(() => {
+        const latex = props.formula.latex.trim();
+        const { pos } = props.formula;
+        const chain = props.editor.chain().focus();
+
+        if (pos === null) {
+            if (latex) chain.insertInlineMath({ latex }).run();
+        } else if (latex) {
+            chain.updateInlineMath({ latex, pos }).run();
+        } else {
+            chain.deleteInlineMath({ pos }).run();
+        }
+        closeFormulaModal();
+    }, [props, closeFormulaModal]);
+
+    const formulaPreview = React.useMemo(
+        () => (props.formula.latex ? katex.renderToString(props.formula.latex, { throwOnError: false }) : ''),
+        [props.formula.latex]
+    );
 
     // For File upload
     const handleUploadImage = async (files: Interfaces.ImagePreview[]) => {
@@ -441,15 +470,9 @@ const MenuBar: React.FC<MenuBarProps> = (props) => {
                             type="button"
                             title="Add formula"
                             onClick={() => {
-                                props.editor.chain().focus().insertContent(`$$${formulaPlaceholder}$$`).run();
-                                // Select placeholder text that has just been inserted (excluding delimiters).
-                                const cursorPosition = props.editor.state.selection.$anchor.pos;
-                                props.editor.commands.setTextSelection({
-                                    from: cursorPosition - formulaPlaceholder.length - 2,
-                                    to: cursorPosition - 2
-                                });
+                                props.setFormula({ open: true, pos: null, latex: '' });
                             }}
-                            className={props.editor.isActive('formula') ? activeMenuIconStyles : menuIconStyles}
+                            className={props.editor.isActive('inlineMath') ? activeMenuIconStyles : menuIconStyles}
                         >
                             <FAIcons.FaSquareRootAlt {...buttonIconProps} />
                         </button>
@@ -624,6 +647,70 @@ const MenuBar: React.FC<MenuBarProps> = (props) => {
                     </div>
                 </HeadlessUi.Dialog>
 
+                {/* Formula modal */}
+                <HeadlessUi.Dialog
+                    open={props.formula.open}
+                    onClose={closeFormulaModal}
+                    className="fixed inset-0 z-10 grid place-items-center overflow-y-auto py-20"
+                >
+                    <HeadlessUi.DialogBackdrop className="fixed inset-0 bg-black opacity-30" />
+
+                    <div className="relative w-11/12 rounded bg-white-50 p-4 shadow-sm md:w-9/12 lg:w-160">
+                        <HeadlessUi.DialogTitle className="sr-only">
+                            {props.formula.pos === null ? 'Add a formula' : 'Edit formula'}
+                        </HeadlessUi.DialogTitle>
+                        <HeadlessUi.Description>
+                            <label htmlFor="formula" className="block text-sm font-medium text-grey-700">
+                                Enter your KaTeX formula
+                            </label>
+                            <div className="mt-2">
+                                <input
+                                    autoFocus
+                                    id="formula"
+                                    name="formula"
+                                    type="text"
+                                    placeholder={formulaPlaceholder}
+                                    value={props.formula.latex}
+                                    onChange={(e) => props.setFormula({ ...props.formula, latex: e.target.value })}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            saveFormula();
+                                        }
+                                    }}
+                                    className="block w-full rounded-md border-grey-300 font-mono shadow-sm placeholder:font-light focus:border-yellow-500 focus:outline-none focus:ring-yellow-500 sm:text-sm"
+                                />
+                            </div>
+
+                            {formulaPreview && (
+                                <div className="mt-4">
+                                    <span className="block text-sm font-medium text-grey-700">Preview</span>
+                                    <div
+                                        className="mt-2 overflow-x-auto rounded-md border border-grey-100 bg-grey-50 px-3 py-4 text-center text-grey-800"
+                                        dangerouslySetInnerHTML={{ __html: formulaPreview }}
+                                    />
+                                </div>
+                            )}
+
+                            <div className="mt-6 flex space-x-4">
+                                <Components.ModalButton
+                                    onClick={saveFormula}
+                                    disabled={props.formula.pos === null && !props.formula.latex.trim()}
+                                    text={props.formula.pos === null ? 'Insert' : 'Update'}
+                                    title={props.formula.pos === null ? 'Insert formula' : 'Update formula'}
+                                    actionType="POSITIVE"
+                                />
+                                <Components.ModalButton
+                                    onClick={closeFormulaModal}
+                                    text="Cancel"
+                                    title="Cancel"
+                                    actionType="NEGATIVE"
+                                />
+                            </div>
+                        </HeadlessUi.Description>
+                    </div>
+                </HeadlessUi.Dialog>
+
                 {/* Image upload modal */}
                 <HeadlessUi.Dialog
                     open={imageModalVisible}
@@ -728,18 +815,26 @@ interface TextEditorProps {
     placeholder?: string;
 }
 
+export type FormulaState = { open: boolean; pos: number | null; latex: string };
+const emptyFormula: FormulaState = { open: false, pos: null, latex: '' };
+
 const TextEditor: React.FC<TextEditorProps> = (props) => {
     const [loading, setLoading] = React.useState(true);
+    const [formula, setFormula] = React.useState<FormulaState>(emptyFormula);
     const [importModalVisible, setImportModalVisible] = React.useState(false);
 
     const textEditor = tiptap.useEditor({
         autofocus: true,
         immediatelyRender: false,
         extensions: [
-            StarterKit,
-            Mathematics.configure({
-                regex: Config.values.latexRegex,
-                shouldRender: () => true
+            StarterKit.configure({
+                link: {
+                    openOnClick: false
+                }
+            }),
+            LegacyInlineMath.configure({
+                onClick: (node, pos) => setFormula({ open: true, pos, latex: node.attrs.latex }),
+                katexOptions: { throwOnError: false }
             }),
             Link.configure({
                 openOnClick: false
@@ -766,6 +861,7 @@ const TextEditor: React.FC<TextEditorProps> = (props) => {
                 dnt: true
             })
         ],
+        onCreate: ({ editor }) => migrateMathStrings(editor, Config.values.latexRegex),
         onUpdate: ({ editor }) => props.contentChangeHandler(editor.getHTML()),
         onSelectionUpdate: () => setLoading(true),
         editorProps: {
@@ -810,6 +906,8 @@ const TextEditor: React.FC<TextEditorProps> = (props) => {
                     setLoading={setLoading}
                     importModalVisible={importModalVisible}
                     setImportModalVisible={setImportModalVisible}
+                    formula={formula}
+                    setFormula={setFormula}
                 />
                 <div className="px-4 pb-2">
                     <tiptap.EditorContent editor={textEditor} />

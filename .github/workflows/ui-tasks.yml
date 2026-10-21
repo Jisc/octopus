@@ -27,7 +27,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: ./ui
-        run: npm run customInstall --tiptap_token=${{secrets.TIPTAP_REGISTRY_ACCESS_TOKEN}}
+        run: npm ci
 
       - name: Run prettier check
         working-directory: ./ui
@@ -48,7 +48,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: ./ui
-        run: npm run customInstall --tiptap_token=${{secrets.TIPTAP_REGISTRY_ACCESS_TOKEN}}
+        run: npm ci
 
       - name: Run lint
         working-directory: ./ui
@@ -70,7 +70,7 @@ jobs:
       - name: Install dependencies
         working-directory: ./ui
         run: |
-          npm run customInstall --tiptap_token=${{secrets.TIPTAP_REGISTRY_ACCESS_TOKEN}}
+          npm ci
 
       - name: Run build
         working-directory: ./ui
@@ -95,7 +95,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: ./ui
-        run: npm run customInstall --tiptap_token=${{secrets.TIPTAP_REGISTRY_ACCESS_TOKEN}}
+        run: npm ci
 
       - name: Run Unit tests
         working-directory: ./ui
@@ -116,7 +116,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: ./ui
-        run: npm run customInstall --tiptap_token=${{secrets.TIPTAP_REGISTRY_ACCESS_TOKEN}}
+        run: npm ci
 
       - name: Run tsc to check for typescript errors
         working-directory: ./ui

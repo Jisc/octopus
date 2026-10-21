@@ -8,7 +8,6 @@ import * as HeadlessUI from '@headlessui/react';
 import * as Helpers from '@/helpers';
 
 import StarterKit from '@tiptap/starter-kit';
-import Underline from '@tiptap/extension-underline';
 import MenuBar from './MenuBar';
 import Placeholder from '@tiptap/extension-placeholder';
 
@@ -29,7 +28,6 @@ const EditReferenceModal: React.FC<Props> = ({ title, reference, onSave, onClose
         content: reference?.text,
         extensions: [
             StarterKit,
-            Underline,
             Placeholder.configure({
                 placeholder: 'Add your reference text...',
                 emptyEditorClass:

@@ -16,18 +16,7 @@ NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN=PUT_CONTENTFUL_ACCESS_TOKEN_HERE
 
 Leave the rest of the file as is.
 
-We use the math extension for the tiptap rich text editor, which comes from an authenticated repository. Create a `.npmrc` file in this directory and give it the following contents, replacing `${TIPTAP_PRO_TOKEN}` with our token:
-
-```
-@tiptap-pro:registry=https://registry.tiptap.dev/
-//registry.tiptap.dev/:_authToken=${TIPTAP_PRO_TOKEN}
-```
-
-Then the dependencies can all be installed by running `npm i`.
-
-Alternatively, as a one-off, this can be done in one command, again replacing `${TIPTAP_PRO_TOKEN}` with our token. However, this won't persist in the same way using the `.npmrc` file will. This is mainly intended for installing dependencies in CI tasks. Example usage:
-
-`npm run customInstall --tiptap_token=${TIPTAP_PRO_TOKEN}`
+Install dependencies by running `npm ci`.
 
 To start the UI application, run: `npm run dev`. Open [https://localhost:3001](https://localhost:3001) with your browser to see the result.
 
