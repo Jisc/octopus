@@ -9,10 +9,8 @@ import * as Components from '@/components';
 import * as Config from '@/config';
 import * as Interfaces from '@/interfaces';
 import * as Stores from '@/stores';
-import * as Helpers from '@/helpers';
 
 import Mammoth from 'mammoth';
-import Link from '@tiptap/extension-link';
 import { Table } from '@tiptap/extension-table';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
@@ -20,7 +18,7 @@ import TableRow from '@tiptap/extension-table-row';
 import TextAlign from '@tiptap/extension-text-align';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
-import { migrateMathStrings } from '@tiptap/extension-mathematics';
+import migrateLegacyMath from './extensions/mathematics/migrateLegacyMath';
 import Vimeo from './extensions/vimeo-video';
 import TextEditorImage from './extensions/image/NodeView';
 import VideoModal from './extensions/vimeo-video/VideoModal';
@@ -836,9 +834,6 @@ const TextEditor: React.FC<TextEditorProps> = (props) => {
                 onClick: (node, pos) => setFormula({ open: true, pos, latex: node.attrs.latex }),
                 katexOptions: { throwOnError: false }
             }),
-            Link.configure({
-                openOnClick: false
-            }),
             TextAlign.configure({
                 types: ['heading', 'paragraph'],
                 alignments: ['left', 'center', 'right']
@@ -861,7 +856,7 @@ const TextEditor: React.FC<TextEditorProps> = (props) => {
                 dnt: true
             })
         ],
-        onCreate: ({ editor }) => migrateMathStrings(editor, Config.values.latexRegex),
+        onCreate: ({ editor }) => migrateLegacyMath(editor),
         onUpdate: ({ editor }) => props.contentChangeHandler(editor.getHTML()),
         onSelectionUpdate: () => setLoading(true),
         editorProps: {
