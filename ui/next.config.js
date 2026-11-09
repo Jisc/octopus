@@ -47,6 +47,9 @@ const securityHeaders = [
 const nextConfig = {
     reactCompiler: true,
     reactStrictMode: true,
+    experimental: {
+        turbopackSharedRuntime: false
+    },
     outputFileTracingRoot: __dirname,
 
     images: {
