@@ -169,6 +169,8 @@ To run all tests locally (the API must be running first), either use the jest ex
 ~/api$ npm run test:local
 ```
 
+The API test workflow uses `docker-compose.test.yml` to direct DataCite requests to a local mock, so CI does not depend on the external DataCite test service.
+
 ---
 
 ## Overridden dependencies

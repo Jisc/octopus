@@ -75,7 +75,8 @@ services:
         restart: always
         container_name: api-test
         depends_on:
-            - opensearch-node1
+            opensearch-node1:
+                condition: service_healthy
         build:
             context: .
             dockerfile: Dockerfile
@@ -99,6 +100,7 @@ services:
             - MAIL_SERVER=mailpit
             - LOCALSTACK_SERVER=http://localstack:4566
             - STAGE=local
+            - NODE_OPTIONS=--experimental-vm-modules
             - EMAIL_SENDER_ADDRESS=no-reply@local.ac
             - ELASTICSEARCH_PROTOCOL=http
             - ELASTICSEARCH_USER=admin

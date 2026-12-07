@@ -1,0 +1,26 @@
+services:
+    datacite-mock:
+        image: node:24-alpine3.22
+        container_name: api-test-datacite
+        command: ['node', '/app/mock-datacite.cjs']
+        volumes:
+            - ./scripts/mock-datacite.cjs:/app/mock-datacite.cjs:ro
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'node',
+                    '-e',
+                    "fetch('http://127.0.0.1:8080/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+                ]
+            interval: 2s
+            timeout: 2s
+            retries: 10
+
+    api:
+        command: sh -c "npm run seed:local && npm run build && npm run dev:start:test"
+        environment:
+            DATACITE_ENDPOINT: http://datacite-mock:8080/dois
+        depends_on:
+            datacite-mock:
+                condition: service_healthy
