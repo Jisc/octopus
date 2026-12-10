@@ -62,7 +62,7 @@
         "dotenv": "16.4.5",
         "entities": "^6.0.0",
         "html-to-text": "^10.0.0",
-        "isomorphic-dompurify": "2.27.0",
+        "isomorphic-dompurify": "2.26.0",
         "jsonwebtoken": "^9.0.2",
         "katex": "^0.18.2",
         "luxon": "^3.4.3",

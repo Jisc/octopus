@@ -1,9 +1,9 @@
 import axios from 'axios';
 import type { AxiosResponse } from 'axios';
+import type { APIGatewayProxyEvent, Context } from 'aws-lambda';
 
-import * as authorizationController from 'authorization/controller';
+import * as authorizationRoutes from 'authorization/routes';
 import * as authorizationService from 'authorization/service';
-import * as I from 'interface';
 import * as userService from 'user/service';
 
 jest.mock('axios');
@@ -67,14 +67,81 @@ describe('Public API login', () => {
     });
 
     it('issues a login token when the public record has no visible names or activities', async () => {
-        const event = {
-            body: { code: 'authorization-code' }
-        } as I.APIRequest<I.AuthorizeRequestBody>;
+        const event: APIGatewayProxyEvent = {
+            body: JSON.stringify({ code: 'authorization-code' }),
+            headers: { 'Content-Type': 'application/json' },
+            multiValueHeaders: {},
+            httpMethod: 'POST',
+            isBase64Encoded: false,
+            path: '/v1/authorization',
+            pathParameters: null,
+            queryStringParameters: null,
+            multiValueQueryStringParameters: null,
+            stageVariables: null,
+            requestContext: {
+                accountId: '123456789012',
+                apiId: 'local',
+                authorizer: null,
+                protocol: 'HTTP/1.1',
+                httpMethod: 'POST',
+                identity: {
+                    accessKey: null,
+                    accountId: null,
+                    apiKey: null,
+                    apiKeyId: null,
+                    caller: null,
+                    clientCert: null,
+                    cognitoAuthenticationProvider: null,
+                    cognitoAuthenticationType: null,
+                    cognitoIdentityId: null,
+                    cognitoIdentityPoolId: null,
+                    principalOrgId: null,
+                    sourceIp: '127.0.0.1',
+                    user: null,
+                    userAgent: 'test',
+                    userArn: null
+                },
+                path: '/int/v1/authorization',
+                stage: 'int',
+                requestId: 'local-request',
+                requestTime: '10/Dec/2026:00:00:00 +0000',
+                requestTimeEpoch: 0,
+                resourceId: 'local-resource',
+                resourcePath: '/v1/authorization'
+            },
+            resource: '/v1/authorization'
+        };
+        const context: Context = {
+            callbackWaitsForEmptyEventLoop: true,
+            functionName: 'authorization',
+            functionVersion: '$LATEST',
+            invokedFunctionArn: 'arn:aws:lambda:eu-west-1:123456789012:function:authorization',
+            memoryLimitInMB: '128',
+            awsRequestId: 'local-request',
+            logGroupName: '/aws/lambda/authorization',
+            logStreamName: 'local-test',
+            getRemainingTimeInMillis: () => 30000,
+            done: () => undefined,
+            fail: () => undefined,
+            succeed: () => undefined
+        };
 
-        const result = await authorizationController.authorize(event);
+        // Middy's handler type reflects the parsed body, while API Gateway sends JSON as a string.
+        const result = await authorizationRoutes.authorize(
+            event as unknown as Parameters<typeof authorizationRoutes.authorize>[0],
+            context
+        );
+
+        if (!result) {
+            throw new Error('Authorization handler returned no response');
+        }
 
         expect(result.statusCode).toBe(200);
         expect(result.body).toBe(JSON.stringify('octopus-token'));
+        expect(mockAxiosPost).toHaveBeenCalledWith(
+            'https://orcid.test/oauth/token',
+            'client_id=public-client&client_secret=public-client-secret&grant_type=authorization_code&code=authorization-code&redirect_uri=https://octopus.test/login'
+        );
         expect(mockAxiosGet).toHaveBeenCalledWith(
             'https://pub.orcid.test/v3.0/0000-0000-0000-0000/record',
             expect.objectContaining({
@@ -83,6 +150,7 @@ describe('Public API login', () => {
                 })
             })
         );
+        expect(authorizationService.revokeOrcidAccess).toHaveBeenCalledWith('0000-0000-0000-0000');
         expect(userService.upsertUser).toHaveBeenCalledWith(
             '0000-0000-0000-0000',
             expect.objectContaining({
@@ -91,6 +159,12 @@ describe('Public API login', () => {
                 firstName: '',
                 lastName: '',
                 works: []
+            })
+        );
+        expect(authorizationService.createJWT).toHaveBeenCalledWith(
+            expect.objectContaining({
+                id: 'user-id',
+                orcid: '0000-0000-0000-0000'
             })
         );
     });

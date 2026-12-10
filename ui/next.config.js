@@ -45,6 +45,20 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+    transpilePackages: [
+        'html-react-parser',
+        'html-dom-parser',
+        'domhandler',
+        'htmlparser2',
+        'domutils',
+        'dom-serializer',
+        'domelementtype',
+        'entities',
+        'react-property',
+        'style-to-js',
+        'style-to-object',
+        'inline-style-parser'
+    ],
     reactCompiler: true,
     reactStrictMode: true,
     experimental: {
@@ -61,7 +75,7 @@ const nextConfig = {
                 port: '',
                 pathname: '**'
             }
-        ],
+        ]
     },
 
     async redirects() {
