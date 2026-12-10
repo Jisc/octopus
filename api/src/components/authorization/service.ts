@@ -46,10 +46,10 @@ export const verifyOrcidAccess = async (orcid: string) => {
         })
     )?.orcidAccessToken;
 
-    const orcidMemberApiUrl = process.env.ORCID_MEMBER_API_URL;
+    const orcidPublicApiUrl = process.env.ORCID_PUBLIC_API_URL;
 
-    // fetching ORCID user will throw an error if the token is revoked/invalid
-    return axios.get(`${orcidMemberApiUrl}/${orcid}/record`, {
+    // Fetching the public record with the user's token verifies that their authorization is still valid.
+    return axios.get(`${orcidPublicApiUrl}/${orcid}/record`, {
         headers: {
             Accept: 'application/json',
             Authorization: `Bearer ${orcidAccessToken}`

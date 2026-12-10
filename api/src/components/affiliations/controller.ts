@@ -42,9 +42,9 @@ export const getOrcidAffiliations = async (
     try {
         const user = await userService.get(event.user.id, true);
 
-        const orcidMemberApiUrl = process.env.ORCID_MEMBER_API_URL;
+        const orcidPublicApiUrl = process.env.ORCID_PUBLIC_API_URL;
 
-        const orcidRecordResponse = await axios.get(`${orcidMemberApiUrl}/${user?.orcid}/record`, {
+        const orcidRecordResponse = await axios.get(`${orcidPublicApiUrl}/${user?.orcid}/record`, {
             headers: {
                 Accept: 'application/json',
                 Authorization: `Bearer ${user?.orcidAccessToken}`
@@ -53,35 +53,54 @@ export const getOrcidAffiliations = async (
 
         const activitiesSummary = orcidRecordResponse.data['activities-summary'];
 
-        const memberships: I.MappedOrcidAffiliation[] = activitiesSummary?.memberships?.['affiliation-group'].map(
-            (item) => mapOrcidAffiliationSummary(item?.summaries?.[0]?.['membership-summary'], 'membership')
-        );
+        const memberships: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.memberships?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['membership-summary'];
 
-        const services: I.MappedOrcidAffiliation[] = activitiesSummary?.services?.['affiliation-group'].map((item) =>
-            mapOrcidAffiliationSummary(item?.summaries?.[0]?.['service-summary'], 'service')
-        );
+                return summary ? [mapOrcidAffiliationSummary(summary, 'membership')] : [];
+            }) || [];
 
-        const invitedPositions: I.MappedOrcidAffiliation[] = activitiesSummary?.['invited-positions']?.[
-            'affiliation-group'
-        ].map((item) =>
-            mapOrcidAffiliationSummary(item?.summaries?.[0]?.['invited-position-summary'], 'invited-position')
-        );
+        const services: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.services?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['service-summary'];
 
-        const distinctions: I.MappedOrcidAffiliation[] = activitiesSummary?.distinctions?.['affiliation-group'].map(
-            (item) => mapOrcidAffiliationSummary(item?.summaries?.[0]?.['distinction-summary'], 'distinction')
-        );
+                return summary ? [mapOrcidAffiliationSummary(summary, 'service')] : [];
+            }) || [];
 
-        const employments: I.MappedOrcidAffiliation[] = activitiesSummary?.employments?.['affiliation-group'].map(
-            (item) => mapOrcidAffiliationSummary(item?.summaries?.[0]?.['employment-summary'], 'employment')
-        );
+        const invitedPositions: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.['invited-positions']?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['invited-position-summary'];
 
-        const educations: I.MappedOrcidAffiliation[] = activitiesSummary?.educations?.['affiliation-group'].map(
-            (item) => mapOrcidAffiliationSummary(item?.summaries?.[0]?.['education-summary'], 'education')
-        );
+                return summary ? [mapOrcidAffiliationSummary(summary, 'invited-position')] : [];
+            }) || [];
 
-        const qualifications: I.MappedOrcidAffiliation[] = activitiesSummary?.qualifications?.['affiliation-group'].map(
-            (item) => mapOrcidAffiliationSummary(item?.summaries?.[0]?.['qualification-summary'], 'qualification')
-        );
+        const distinctions: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.distinctions?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['distinction-summary'];
+
+                return summary ? [mapOrcidAffiliationSummary(summary, 'distinction')] : [];
+            }) || [];
+
+        const employments: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.employments?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['employment-summary'];
+
+                return summary ? [mapOrcidAffiliationSummary(summary, 'employment')] : [];
+            }) || [];
+
+        const educations: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.educations?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['education-summary'];
+
+                return summary ? [mapOrcidAffiliationSummary(summary, 'education')] : [];
+            }) || [];
+
+        const qualifications: I.MappedOrcidAffiliation[] =
+            activitiesSummary?.qualifications?.['affiliation-group']?.flatMap((item) => {
+                const summary = item?.summaries?.[0]?.['qualification-summary'];
+
+                return summary ? [mapOrcidAffiliationSummary(summary, 'qualification')] : [];
+            }) || [];
 
         return response.json(200, [
             ...memberships,

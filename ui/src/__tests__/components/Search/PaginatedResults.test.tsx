@@ -130,6 +130,22 @@ it('Error is shown when passed', () => {
     expect(screen.getAllByText('Something went wrong')).toHaveLength(2);
 });
 
+it('Displays an error message instead of trying to render an error object', () => {
+    render(
+        <Components.PaginatedResults
+            error={new Error('Network Error')}
+            isValidating={false}
+            limit={10}
+            offset={0}
+            results={[]}
+            setOffset={jest.fn}
+            total={0}
+        />
+    );
+
+    expect(screen.getAllByText('Network Error')).toHaveLength(2);
+});
+
 it('Custom no results message is shown', () => {
     render(
         <Components.PaginatedResults

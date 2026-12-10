@@ -17,7 +17,7 @@ describe('Authorization tests', () => {
 
         expect(createPublicationRequest.status).toEqual(403);
         expect(createPublicationRequest.body.message).toEqual(
-            'No name detected. Please ensure your name visibility is set to "Everyone" or "Trusted parties" on your ORCiD account, then re-authorize at /authorization.'
+            'No name detected. Please make your name visible to everyone on your ORCiD account, then re-authorize at /authorization.'
         );
     });
 });

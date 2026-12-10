@@ -18,7 +18,7 @@ provider:
         ORCID_SECRET: ${env:ORCID_SECRET}
         ORCID_ID: ${env:ORCID_ID}
         ORCID_AUTH_URL: ${env:ORCID_AUTH_URL}
-        ORCID_MEMBER_API_URL: ${env:ORCID_MEMBER_API_URL}
+        ORCID_PUBLIC_API_URL: ${env:ORCID_PUBLIC_API_URL}
         JWT_SECRET: ${env:JWT_SECRET}
         EMAIL_SENDER_ADDRESS: ${env:EMAIL_SENDER_ADDRESS}
         BASE_URL: ${env:BASE_URL}

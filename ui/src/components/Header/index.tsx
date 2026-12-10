@@ -21,6 +21,16 @@ const Header: React.FC<Props> = (props): React.ReactElement => {
     const showMissingNamesBanner =
         user && !user?.firstName && !user?.lastName && router.pathname !== Config.urls.verify.path;
 
+    let missingInfoMessage =
+        'Your name is not publicly visible on your ORCiD account. Please change this setting to "Everyone" to be able to publish content.';
+
+    if (showConfirmEmailBanner && showMissingNamesBanner) {
+        missingInfoMessage =
+            'Please make your name publicly visible on your ORCiD profile, then return to Octopus to verify your email to be able to publish content.';
+    } else if (showConfirmEmailBanner) {
+        missingInfoMessage = 'Please confirm your email address to be able to publish content.';
+    }
+
     return (
         <>
             <Components.Banner>
@@ -53,11 +63,7 @@ const Header: React.FC<Props> = (props): React.ReactElement => {
                             className="w-fit underline underline-offset-4"
                             openNew={true}
                         >
-                            {showConfirmEmailBanner && showMissingNamesBanner
-                                ? 'Please set your name to be visible on your ORCiD profile, then return to Octopus to verify your email to be able to publish content.'
-                                : showConfirmEmailBanner
-                                  ? 'Please confirm your email address to be able to publish content.'
-                                  : 'Your name is not visible on your ORCiD account. Please change this setting to "Everyone" or "Trusted parties" to be able to publish content.'}
+                            {missingInfoMessage}
                         </Components.Link>
                     </div>
                 </div>

@@ -7,7 +7,7 @@ The Octopus API is a [Prisma](https://www.prisma.io/) project, using [PostgreSQL
 -   Install [Node](https://github.com/nodejs/node) `v20`.
 -   Recommended: use [`nvm`](https://github.com/nvm-sh/nvm) for managing Node.js versions.
 -   Install [Docker](https://docs.docker.com/get-docker).
--   Obtain credentials to allow access to the [ORCID Public/Member API](https://info.orcid.org/documentation/integration-guide/registering-a-public-api-client/).
+-   Obtain credentials for the [ORCID Public API](https://info.orcid.org/documentation/integration-guide/registering-a-public-api-client/). Octopus requests `openid` and `/read-public` access.
 -   Obtain credentials to allow access to the [DataCite API](https://support.datacite.org/docs/api).
 -   Create your environment file as described below.
 
@@ -16,6 +16,7 @@ The Octopus API is a [Prisma](https://www.prisma.io/) project, using [PostgreSQL
 Create a `.env` file inside `~/api` using `cp .env.example .env`.
 
 Make sure to update the values within to match your environment.
+Set `ORCID_PUBLIC_API_URL` to the ORCID Public API base URL (`https://pub.sandbox.orcid.org/v3.0` for sandbox or `https://pub.orcid.org/v3.0` for production). Deployments also require the stage-specific `/orcid_public_api_url_<stage>_octopus` parameter.
 
 #### Changes to .env file
 

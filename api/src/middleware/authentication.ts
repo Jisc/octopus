@@ -44,7 +44,7 @@ const authentication = (optional = false, requiresName = true, endpointSpecificK
                     if (!user?.firstName && !user?.lastName && requiresName) {
                         return response.json(403, {
                             message:
-                                'No name detected. Please ensure your name visibility is set to "Everyone" or "Trusted parties" on your ORCiD account, then re-authorize at /authorization.'
+                                'No name detected. Please make your name visible to everyone on your ORCiD account, then re-authorize at /authorization.'
                         });
                     }
                 }

@@ -41,7 +41,7 @@ provider:
         ORCID_ID: ${ssm:/orcid_app_id_${self:provider.stage}_octopus}
         ORCID_SECRET: ${ssm:/orcid_secret_key_${self:provider.stage}_octopus}
         ORCID_AUTH_URL: ${ssm:/orcid_auth_url_${self:provider.stage}_octopus}
-        ORCID_MEMBER_API_URL: ${ssm:/orcid_member_api_url_${self:provider.stage}_octopus}
+        ORCID_PUBLIC_API_URL: ${ssm:/orcid_public_api_url_${self:provider.stage}_octopus}
         DOI_PREFIX: ${ssm:/doi_prefix_${self:provider.stage}_octopus}
         DATACITE_ENDPOINT: ${ssm:/datacite_endpoint_${self:provider.stage}_octopus}
         DATACITE_USER: ${ssm:/datacite_user_${self:provider.stage}_octopus}

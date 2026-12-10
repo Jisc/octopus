@@ -9,7 +9,7 @@ type SearchResults =
     | Interfaces.CoreUser[]
     | Pick<Interfaces.BaseTopic, 'id' | 'title' | 'createdAt'>[];
 type Props = {
-    error?: string;
+    error?: unknown;
     filters?: React.ReactNode;
     handleSearchFormSubmit: React.ReactEventHandler<HTMLFormElement>;
     isValidating: boolean;

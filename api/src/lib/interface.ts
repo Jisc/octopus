@@ -531,15 +531,15 @@ type OrcidValue = {
  * @see https://orcid.org/PUT_ORCID_ID_HERE/public-record.json
  */
 export interface ORCIDUser {
-    person: {
-        name: {
+    person?: {
+        name?: {
             'given-names'?: OrcidValue;
             'family-name'?: OrcidValue;
         };
     };
-    'activities-summary': {
-        employments: {
-            'affiliation-group': Array<{
+    'activities-summary'?: {
+        employments?: {
+            'affiliation-group'?: Array<{
                 summaries: Array<{
                     'employment-summary': {
                         'department-name'?: string;
@@ -561,8 +561,8 @@ export interface ORCIDUser {
                 }>;
             }>;
         };
-        educations: {
-            'affiliation-group': Array<{
+        educations?: {
+            'affiliation-group'?: Array<{
                 summaries: Array<{
                     'education-summary': {
                         'department-name'?: string;
@@ -584,8 +584,8 @@ export interface ORCIDUser {
                 }>;
             }>;
         };
-        works: {
-            group: Array<{
+        works?: {
+            group?: Array<{
                 'work-summary': Array<{
                     'created-date': OrcidValue;
                     'last-modified-date': OrcidValue;

@@ -5,13 +5,23 @@ import * as response from 'lib/response';
 import * as userService from 'user/service';
 import * as authorizationService from 'authorization/service';
 
+const orcidAccessErrorResponse = (error: unknown, fallbackMessage: string): I.JSONResponse => {
+    if (axios.isAxiosError<{ error_description?: string }>(error)) {
+        return response.json(error.response?.status || 502, {
+            message: error.response?.data?.error_description || fallbackMessage
+        });
+    }
+
+    return response.json(502, { message: fallbackMessage });
+};
+
 export const authorize = async (event: I.APIRequest<I.AuthorizeRequestBody>): Promise<I.JSONResponse> => {
     try {
         const callbackURL = process.env.AUTHORISATION_CALLBACK_URL;
         const clientId = process.env.ORCID_ID;
         const clientSecret = process.env.ORCID_SECRET;
         const orcidAuthUrl = process.env.ORCID_AUTH_URL;
-        const orcidMemberApiUrl = process.env.ORCID_MEMBER_API_URL;
+        const orcidPublicApiUrl = process.env.ORCID_PUBLIC_API_URL;
         const code = event.body.code;
 
         const orcidAuthRequest = await axios.post(
@@ -22,7 +32,7 @@ export const authorize = async (event: I.APIRequest<I.AuthorizeRequestBody>): Pr
         const orcidUserId = orcidAuthRequest.data.orcid;
         const orcidAccessToken = orcidAuthRequest.data.access_token;
 
-        const orcidUserRequest = await axios.get(`${orcidMemberApiUrl}/${orcidUserId}/record`, {
+        const orcidUserRequest = await axios.get(`${orcidPublicApiUrl}/${orcidUserId}/record`, {
             headers: {
                 Accept: 'application/json',
                 Authorization: `Bearer ${orcidAccessToken}`
@@ -32,7 +42,7 @@ export const authorize = async (event: I.APIRequest<I.AuthorizeRequestBody>): Pr
         const userInformation: I.ORCIDUser = orcidUserRequest.data;
 
         const employment =
-            userInformation?.['activities-summary']?.employments['affiliation-group'].map((employmentItem) => ({
+            userInformation?.['activities-summary']?.employments?.['affiliation-group']?.map((employmentItem) => ({
                 organisation: employmentItem?.summaries?.[0]?.['employment-summary']?.organization?.name || null,
                 role: employmentItem?.summaries?.[0]?.['employment-summary']?.['role-title'] || null,
                 department: employmentItem?.summaries?.[0]?.['department-name'] || null,
@@ -46,10 +56,10 @@ export const authorize = async (event: I.APIRequest<I.AuthorizeRequestBody>): Pr
                     month: employmentItem?.summaries?.[0]?.['employment-summary']?.['end-date']?.month?.value || null,
                     year: employmentItem?.summaries?.[0]?.['employment-summary']?.['end-date']?.year?.value || null
                 }
-            })) || null;
+            })) || [];
 
         const education =
-            userInformation?.['activities-summary']?.educations['affiliation-group'].map((educationItem) => ({
+            userInformation?.['activities-summary']?.educations?.['affiliation-group']?.map((educationItem) => ({
                 organisation: educationItem?.summaries?.[0]?.['education-summary']?.organization?.name || null,
                 role: educationItem?.summaries?.[0]?.['education-summary']?.['role-title'] || null,
                 department: educationItem?.summaries?.[0]?.['department-name'] || null,
@@ -63,13 +73,13 @@ export const authorize = async (event: I.APIRequest<I.AuthorizeRequestBody>): Pr
                     month: educationItem?.summaries?.[0]?.['education-summary']?.['end-date']?.month?.value || null,
                     year: educationItem?.summaries?.[0]?.['education-summary']?.['end-date']?.year?.value || null
                 }
-            })) || null;
+            })) || [];
 
         const works =
             userInformation?.['activities-summary']?.works?.group?.map((work) => ({
                 title: work['work-summary']?.[0]?.title?.title?.value || null,
                 doi:
-                    work['work-summary']?.[0]?.['external-ids']?.['external-id'].find(
+                    work['work-summary']?.[0]?.['external-ids']?.['external-id']?.find(
                         (externalId) => externalId['external-id-type'] === 'doi'
                     )?.['external-id-value'] || null,
                 publishedDate: {
@@ -78,7 +88,7 @@ export const authorize = async (event: I.APIRequest<I.AuthorizeRequestBody>): Pr
                     year: work['work-summary']?.[0]?.['publication-date']?.year?.value || null
                 },
                 url: work['work-summary']?.[0]?.url?.value || null
-            })) || null;
+            })) || [];
 
         // always revoke the old access token and keep the new one
         try {
@@ -121,7 +131,7 @@ export const verifyOrcidAccess = async (event: I.AuthenticatedAPIRequest): Promi
     try {
         await authorizationService.verifyOrcidAccess(event.user.orcid);
     } catch (error) {
-        return response.json(error.response.status, { message: error.response.data.error_description });
+        return orcidAccessErrorResponse(error, 'Unable to verify ORCiD access. Please try again later.');
     }
 
     return response.json(200, 'OK');
@@ -135,7 +145,7 @@ export const revokeOrcidAccess = async (event: I.AuthenticatedAPIRequest): Promi
     try {
         await authorizationService.revokeOrcidAccess(event.user.orcid);
     } catch (error) {
-        return response.json(error.response.status, { message: error.response.data.error_description });
+        return orcidAccessErrorResponse(error, 'Unable to revoke ORCiD access. Please try again later.');
     }
 
     return response.json(200, 'Successfully revoked access to ORCID');

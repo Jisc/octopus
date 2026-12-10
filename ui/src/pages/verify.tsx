@@ -171,7 +171,7 @@ const Verify: Types.NextPage<Props> = (props): React.ReactElement => {
                             severity="ERROR"
                             title="Names are not visible on ORCiD account"
                             details={[
-                                'Please set your name visibility to "Everyone" or "Trusted parties" on your ORCiD account, log out of Octopus, then log back in again to continue.'
+                                'Please make your name publicly visible on your ORCiD account, log out of Octopus, then log back in to enable publishing.'
                             ]}
                             supportLink={{
                                 text: 'ORCiD account page',

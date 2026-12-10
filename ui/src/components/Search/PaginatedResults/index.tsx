@@ -5,7 +5,7 @@ import * as Components from '@/components';
 
 type Props = {
     className?: string;
-    error?: string;
+    error?: unknown;
     isValidating: boolean;
     limit: number;
     noResultsTitle?: string;
@@ -19,6 +19,17 @@ type Props = {
 const PaginatedResults: React.FC<Props> = (props: Props) => {
     const articleId = useId();
     const upperPageBound = props.limit + props.offset > props.total ? props.total : props.limit + props.offset;
+    const resultsDescription = `${props.total} result${props.total === 1 ? '' : 's'}`;
+    let errorMessage: string | undefined;
+
+    if (typeof props.error === 'string') {
+        errorMessage = props.error;
+    } else if (props.error instanceof Error) {
+        errorMessage = props.error.message || 'An unexpected error occurred.';
+    } else if (props.error !== null && props.error !== undefined) {
+        errorMessage = 'An unexpected error occurred.';
+    }
+
     const scrollToTop = () =>
         setTimeout(
             () =>
@@ -31,13 +42,13 @@ const PaginatedResults: React.FC<Props> = (props: Props) => {
     return (
         <article id={articleId} className={props.className}>
             <div aria-live="polite" className="sr-only">
-                {props.error ? props.error : `${props.total} result${props.total !== 1 ? 's' : ''}`}
+                {errorMessage || resultsDescription}
             </div>
-            {props.error ? (
-                <Components.Alert severity="ERROR" title={props.error} />
+            {errorMessage ? (
+                <Components.Alert severity="ERROR" title={errorMessage} />
             ) : (
                 <Framer.AnimatePresence>
-                    {!props.error && props.total === 0 && !props.isValidating && (
+                    {!errorMessage && props.total === 0 && !props.isValidating && (
                         <Components.Alert
                             key="no-results-alert"
                             severity="INFO"
