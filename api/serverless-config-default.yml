@@ -528,6 +528,7 @@ functions:
             - http:
                 path: ${self:custom.versions.v1}/publications/{publicationId}/crosslinks
                 method: GET
+                cors: true
     # Pearls
     getPublicationPearl:
         handler: dist/src/components/pearl/routes.getPublicationPearl

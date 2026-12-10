@@ -44,7 +44,7 @@
         "@tiptap/extension-text-align": "^3.32.0",
         "@tiptap/react": "^3.32.0",
         "@tiptap/starter-kit": "^3.32.0",
-        "axios": "^1.21.0",
+        "axios": "^1.22.0",
         "cheerio": "^1.0.0-rc.12",
         "contentful": "^10.8.3",
         "entities": "^6.0.0",
