@@ -4,7 +4,7 @@ The Octopus API is a [Prisma](https://www.prisma.io/) project, using [PostgreSQL
 
 ## Prerequisites
 
--   Install [Node](https://github.com/nodejs/node) `v20`.
+-   Install [Node](https://github.com/nodejs/node) `v22`.
 -   Recommended: use [`nvm`](https://github.com/nvm-sh/nvm) for managing Node.js versions.
 -   Install [Docker](https://docs.docker.com/get-docker).
 -   Obtain credentials for the [ORCID Public API](https://info.orcid.org/documentation/integration-guide/registering-a-public-api-client/). Octopus requests `openid` and `/read-public` access.

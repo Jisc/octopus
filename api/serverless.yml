@@ -11,7 +11,7 @@ provider:
     architecture: arm64
     deploymentMethod: direct
     timeout: 29
-    runtime: nodejs20.x
+    runtime: nodejs22.x
     region: eu-west-1
     stage: ${opt:stage}
     stackTags:
